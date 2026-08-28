@@ -2,7 +2,7 @@ const UserModel = require("../models/userModel");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-const { isValid, isValidObjectId, isValidFullName, isValidEmail, isValidPhone, isValidPassword, } = require("../utils/validator");
+const { isValid, isValidFullName, isValidEmail, isValidPhone, isValidPassword, isValidObjectId } = require("../utils/validator");
 
 
 //signup user
@@ -19,7 +19,7 @@ const signupUser = async (req, res) => {
             return res.status(400).json({ msg: "Full Name is Required" })
         }
 
-        if (!isValidFullName(fullName)) {
+        if (fullName.length < 2 || !isValidFullName(fullName)) {
             return res.status(400).json({ msg: "Invalid Full Name" })
         }
 

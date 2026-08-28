@@ -1,5 +1,5 @@
-const categoryModel = require("../models/categoryModel");
 const CategoryModel = require("../models/categoryModel");
+const interviewModel = require("../models/interviewModel");
 
 const {
     isValid,
@@ -62,7 +62,12 @@ const addCategory = async (req, res) => {
 // Get All Category
 const getAllCategory = async (req, res) => {
     try {
-        let categories = await categoryModel.find();
+        let filter = {};
+
+        if (req.role !== "admin") {
+          filter.status = "active";
+        }
+        let categories = await CategoryModel.find(filter);
 
         if (categories.length === 0) {
             return res.status(404).json({ mag: "No Categories found" })
@@ -84,7 +89,7 @@ const getCategoryById = async (req, res) => {
             return res.status(400).json({ msg: "Invalid Category Id" });
         }
 
-        let category = await categoryModel.findById(categoryId);
+        let category = await CategoryModel.findById(categoryId);
 
         if (!category) {
             return res.status(404).json({ msg: "Category Not Found" });
@@ -180,6 +185,14 @@ const deleteCategory = async (req, res) => {
 
         if (!category) {
             return res.status(404).json({msg: "Category Not Found"});
+        }
+
+        const linkedInterviews = await interviewModel.countDocuments({
+            categoryId,
+        });
+
+        if(linkedInterviews > 0){
+            return res.status(400).json({msg: "Cannot delete Category because interviews are linked to it"})
         }
 
         await CategoryModel.findByIdAndDelete(categoryId);

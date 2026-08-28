@@ -3,7 +3,7 @@ const router = express.Router();
 
 const { authentication, authorization } = require("../middleware/auth");
 
-const { addInterview, getAllInterviews, getInterviewById, deleteInterview, updateInterview } = require("../controllers/interviewController");
+const { addInterview, getAllInterviews, getInterviewById, updateInterview, deleteInterview } = require("../controllers/interviewController");
 
 // Admin Routes
 router.post("/add-interview", authentication, authorization, addInterview);

@@ -42,7 +42,7 @@ const Dashboard = () => {
 
       const [profile, stats, activity] = await Promise.allSettled([
         api.get("/users/profile", config),
-        api.get("/attempts/my-analytics", config),
+        api.get("/attempts/analytics/my-analytics", config),
         api.get("/attempts/my-attempts", config),
       ]);
 

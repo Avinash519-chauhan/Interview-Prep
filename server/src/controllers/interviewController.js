@@ -280,19 +280,33 @@ const deleteInterview = async (req, res) => {
       return res.status(400).json({ msg: "Invalid Interview Id" });
     }
 
-    let deletedInterview = await InterviewModel.findByIdAndDelete(interviewId);
+    let interview = await InterviewModel.findById(interviewId);
 
-    if (!deleteInterview) {
-      return res
-        .status(404)
-        .json({ msg: "Interview Not Found Or already deleted" });
+    if (!interview) {
+      return res.status(404).json({
+        msg: "Interview Not Found Or already deleted",
+      });
     }
 
-    return res.status(200).json({ msg: "Interview Deleted Successfully" });
+    const linkedAttempts = await AttemptModel.countDocuments({
+      interviewId,
+    });
+
+    if (linkedAttempts > 0) {
+      return res.status(400).json({
+        msg: "Cannot delete interview because attempts are linked to it",
+      });
+    }
+
+    await InterviewModel.findByIdAndDelete(interviewId);
+
+    return res.status(200).json({
+      msg: "Interview Deleted Successfully",
+    });
   } catch (error) {
     console.log(error);
     return res.status(500).json({ msg: "Internal Server Error" });
   }
 };
 
-module.exports = { addInterview, getAllInterviews, getInterviewById, deleteInterview, updateInterview };
+module.exports = { addInterview, getAllInterviews, getInterviewById, updateInterview, deleteInterview };

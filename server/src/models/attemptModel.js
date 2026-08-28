@@ -19,14 +19,12 @@ const attemptSchema = new mongoose.Schema(
           type: String,
           required: true,
         },
-      },
-      {
+
         type: {
           type: String,
           default: "technical",
         },
-      },
-      {
+
         answers: {
           type: String,
           default: "",
