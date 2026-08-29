@@ -10,6 +10,16 @@ import Performance from "./pages/user/Performance";
 import History from "./pages/user/History";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
+import Settings from "./pages/user/Settings";
+import Practice from "./pages/user/Practice";
+
+
+import AdminRoute from "./routes/AdminRoute";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminUsers from "./pages/admin/Users"
+import AdminCategory from "./pages/admin/Categories";
+import AdminInterviews from "./pages/admin/Interviews";
+import AdminReports from "./pages/admin/Reports";
 
 
 const App = () => {
@@ -21,12 +31,23 @@ const App = () => {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/profile" element={<Profile/>} />
-          <Route path="/interviews" element={<Interviews/>} />
-          <Route path="/interview/:id" element={<Interview/>} />
-          <Route path="/result/:id" element={<Result/>} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/interviews" element={<Interviews />} />
+          <Route path="/interview/:id" element={<Interview />} />
+          <Route path="/result/:id" element={<Result />} />
           <Route path="/performance" element={<Performance />} />
           <Route path="/history" element={<History />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/practice" element={<Practice />} />
+        </Route>
+
+        {/* Admin Route */}
+        <Route element={<AdminRoute />}>
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/users" element={<AdminUsers />} />
+          <Route path="/admin/categories" element={<AdminCategory />} />
+          <Route path="/admin/interviews" element={<AdminInterviews />} />
+          <Route path="/admin/reports" element={<AdminReports />} />
         </Route>
       </Routes>
     </>

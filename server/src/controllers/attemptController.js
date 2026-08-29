@@ -165,7 +165,7 @@ const completeInterview = async (req, res) => {
     }
 
     for (let question of attempt.questions) {
-      if (!isValid(question.answer)) {
+      if (!isValid(question.answers)) {
         return res.status(400).json({
           msg: "Please Answer all Questions Before Completing Interview.",
         });
@@ -176,7 +176,7 @@ const completeInterview = async (req, res) => {
       return {
         questionNumber: index + 1,
         question: question.question,
-        answer: question.answer,
+        answer: question.answers,
       };
     });
 

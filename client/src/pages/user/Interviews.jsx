@@ -54,7 +54,11 @@ const Interviews = () => {
     try {
       setStarting(id);
 
-      const response = await api.post(`/attempts/start-interview/${id}`,{},config);
+      const response = await api.post(
+        `/attempts/start-interview/${id}`,
+        {},
+        config,
+      );
       
 
       toast.success(response.data.msg || "Interview Started");
