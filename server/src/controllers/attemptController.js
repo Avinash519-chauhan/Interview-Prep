@@ -125,7 +125,7 @@ const submitAnswer = async (req, res) => {
       return res.status(404).json({ msg: "Question Not Found" });
     }
 
-    question.answer = answer;
+    question.answers = answer;
     await attempt.save();
 
     return res.status(200).json({ msg: "Answer Submitted Successfully" });
@@ -386,4 +386,13 @@ const getAllAttempts = async (req, res) => {
   }
 };
 
-module.exports = { startInterview, addQuestionsToAttempt, submitAnswer, completeInterview, getMyAttempts, getSingleAttempt, getMyAnalytics, getAllAttempts };
+module.exports = {
+  startInterview,
+  addQuestionsToAttempt,
+  submitAnswer,
+  completeInterview,
+  getMyAttempts,
+  getSingleAttempt,
+  getMyAnalytics,
+  getAllAttempts,
+};

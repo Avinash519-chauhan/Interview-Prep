@@ -6,48 +6,55 @@ import api from "../../services/api"
 
 const Login = () => {
   const navigate = useNavigate();
-  
-    const [formData, setFormData] = useState({
-      email: "",
-      password: "",
-    });
-    const [loading, setLoading] = useState(false);
-  
-    const changeHandler = (e) => {
-      const { name, value } = e.target;
-  
-      setFormData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-    };
-  
-    const submitHandler = async (e) => {
-      e.preventDefault();
-  
-      if (!formData.email || !formData.password) {
-        toast.error("Please fill all fields");
-        return;
-      }
-      try {
-        setLoading(true);
-  
-        const response = await api.post("/users/login", {
-          email: formData.email,
-          password: formData.password,
-        });
-  
-        localStorage.setItem("token", response.data.token);
-        toast.success(response.data.msg || "Login Successfull");
-  
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const [loading, setLoading] = useState(false);
+
+  const changeHandler = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const submitHandler = async (e) => {
+    e.preventDefault();
+
+    if (!formData.email || !formData.password) {
+      toast.error("Please fill all fields");
+      return;
+    }
+    try {
+      setLoading(true);
+
+      const response = await api.post("/users/login", {
+        email: formData.email,
+        password: formData.password,
+      });
+
+      let role = response?.data?.user?.role
+
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("role", role)
+      toast.success(response.data.msg || "Login Successfull");
+
+      if (role === "admin") {
+        navigate("/admin/dashboard")
+      } else {
         navigate("/dashboard")
-      } catch (error) {
-        console.log(error.response.data.msg);
-        toast.error(error.response.data.msg || "Login Failed");
-      } finally {
-        setLoading(false);
       }
-    };
+    } catch (error) {
+      console.log(error.response.data.msg);
+      toast.error(error.response.data.msg || "Login Failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">

@@ -21,7 +21,7 @@ const Categories = () => {
 
   const getCategories = async () => {
     try {
-      const res = await api.get("/categories/all-categories", {
+      const res = await api.get("/categories/get-all-categories", {
         headers,
       });
       setCategories(res.data.categories || []);
