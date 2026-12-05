@@ -8,8 +8,6 @@ InterviewPrep uses Google Gemini to generate customized interview questions, eva
 
 **Backend:** https://interview-prep-w9ua.onrender.com
 
-**Repository:** https://github.com/Avinash519-chauhan/Interview-Prep
-
 ---
 
 ## Overview
