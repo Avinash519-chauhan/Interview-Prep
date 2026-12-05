@@ -12,9 +12,13 @@ const aiRoute = require("./routes/aiRoute");
 const attemptRoute = require("./routes/attemptRoute")
 
 const app = express();
-connectDB();
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        process.env.FRONTEND_URL
+    ]
+}));
 
-app.use(cors())
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -31,5 +35,14 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 // });
 
 
-const PORT = process.env.PORT
-app.listen(PORT, (err) => err ? console.log(err) : console.log(`Server is Running on PORT ${PORT}`));
+const PORT = process.env.PORT || 4000;
+connectDB()
+    .then(() => {
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+    })
+    .catch((error) => {
+        console.error("Failed to start server:", error.message);
+        process.exit(1);
+    });
